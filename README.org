@@ -23,12 +23,22 @@ without editing the file, pass =--build-arg LAIF_BASE=/path/to/base.sif= to
 =singularity build=.
 
 This base ships torch 2.11. The pinned Anemoi releases (anemoi-training
-0.17.2, anemoi-models 0.20.0, anemoi-graphs 0.9.9) allow =torch<2.12=, so they
-install normally on top of the base's ROCm torch. anemoi-training 0.18 is not
-used yet: its new data reader crashes on the zip-stored demo dataset when
-dataloader workers are enabled. The build runs =pip check=
+0.18.1, anemoi-models 0.21.1, anemoi-graphs 0.9.10) allow =torch<2.12=, so they
+install normally on top of the base's ROCm torch. The build runs =pip check=
 and fails on any dependency conflict, apart from one inherited from the base
 image (its vllm pins an older =compressed-tensors=).
+
+anemoi-datasets 0.5.51 is patched at build time with
+=patches/anemoi-datasets-zipstore-fork-safe.patch=. Without it, training on a
+zip-packed dataset (such as the anemoi-demo ERA5 zip) crashes at random with
+=zipfile.BadZipFile= ("Overlapped entries", "Bad magic number for file header").
+The dataset's zip archive is opened once in the main process, and every forked
+dataloader worker inherits it. Their reads share one file offset and get mixed
+up. The bug is older than anemoi-training 0.17.2, but that release made
+=persistent_workers= default to false. Workers are therefore forked again
+every epoch, and the crash shows up regularly. The patch reopens the archive
+in each forked process. Drop it once the fix is in an anemoi-datasets release.
+The smoke test checks it by reading a zip store from 4 forked processes.
 
 * Build the container
 
@@ -37,7 +47,7 @@ Container builds require significant memory. Allocate resources on a login node 
 #+BEGIN_SRC bash
 export PROJECT=<your-project>
 export CONTAINER_DIR=/scratch/$PROJECT/$USER/containers
-export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028-anemoi0.17.sif
+export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028-anemoi0.18-zipfix.sif
 #+END_SRC
 
 #+BEGIN_SRC bash

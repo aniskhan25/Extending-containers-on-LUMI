@@ -10,6 +10,7 @@ From: {{ LAIF_BASE }}
 
 %files
     scripts/anemoi-smoke.py /opt/anemoi-smoke.py
+    patches/anemoi-datasets-zipstore-fork-safe.patch /opt/patches/anemoi-datasets-zipstore-fork-safe.patch
 
 %post
     set -eux
@@ -33,29 +34,39 @@ for pkg in ("torch", "torchvision", "torchaudio", "pytorch-triton", "triton"):
         pass
 PY
 
-    # anemoi-training 0.17.2 / anemoi-models 0.20.0 / anemoi-graphs 0.9.9 are
-    # the first releases allowing torch 2.11 (torch<2.12), so a plain install
-    # under the ROCm constraints keeps the base's torch. anemoi-training 0.18
-    # is skipped: its new GriddedDataReader fails on zip-stored datasets with
-    # num_workers>0 (zipfile.BadZipFile "Overlapped entries" from epoch 1).
+    # Anemoi releases from anemoi-training 0.17.2 / anemoi-models 0.20.0 /
+    # anemoi-graphs 0.9.9 on allow torch 2.11 (torch<2.12), so a plain install
+    # under the ROCm constraints keeps the base's torch.
     # anemoi-training imports datashader whenever the forecaster task loads,
     # but only declares it in the "plotting" extra.
     # torch-geometric>=2.8.0 is the first PyG release supporting torch 2.11.
+    # anemoi-datasets is pinned because the patch below is made against it.
     python -m pip install --no-cache-dir -c /opt/rocm-constraints.txt \
-        'anemoi-training[plotting]==0.17.2' \
-        'anemoi-models==0.20.0' \
-        'anemoi-graphs==0.9.9' \
+        'anemoi-training[plotting]==0.18.1' \
+        'anemoi-models==0.21.1' \
+        'anemoi-graphs==0.9.10' \
+        'anemoi-datasets==0.5.51' \
         'torch-geometric>=2.8.0' \
         'zarr<3' \
         'trimesh' \
         'pyshtools'
+
+    # anemoi-datasets opens a zip dataset once, and forked DataLoader workers
+    # inherit the open archive. Their reads share one file offset, interleave,
+    # and fail with zipfile.BadZipFile ("Overlapped entries", "Bad magic number
+    # for file header"). Since anemoi-training 0.17.2 made persistent_workers
+    # default to false, workers are forked every epoch and this crashes runs on
+    # zip datasets. The patch reopens the archive in each forked process; drop
+    # it once the fix is in an anemoi-datasets release.
+    _sp=$(echo /opt/anemoi-venv/lib/python*/site-packages)
+    patch -p2 -d "$_sp" < /opt/patches/anemoi-datasets-zipstore-fork-safe.patch
+    python -m compileall -q "$_sp/anemoi/datasets/compat"
 
     # Fail the build on any dependency conflict, including torch. Check with
     # the runtime sys.path order (see %environment); otherwise the base's
     # /opt/venv on PYTHONPATH shadows this venv's pins (e.g. pandas<3) and
     # pip reports false conflicts. pip check also scans the base image, whose
     # vllm pins an older compressed-tensors; that conflict is the base's own.
-    _sp=$(echo /opt/anemoi-venv/lib/python*/site-packages)
     if PYTHONPATH="$_sp${PYTHONPATH:+:$PYTHONPATH}" python -m pip check \
         | grep -v -e '^vllm ' -e '^No broken requirements'; then
         exit 1

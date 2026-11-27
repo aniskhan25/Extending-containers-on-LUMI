@@ -62,6 +62,67 @@ def check_seed_overflow_fix() -> None:
     print(f"ok    seed overflow fix: derive_seed(2**32-1, MODEL, 4095) = {seed}")
 
 
+def _read_zip_rows(array, seed: int, columns: int, queue) -> None:
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    failures = 0
+    for row in rng.integers(0, array.shape[0], size=500):
+        expected = np.arange(row * columns, (row + 1) * columns, dtype="float64")
+        try:
+            failures += not np.array_equal(array[row], expected)
+        except Exception:  # noqa: BLE001
+            failures += 1
+    queue.put(failures)
+
+
+def check_zip_store_fork_safe() -> None:
+    """Guard against BadZipFile in forked DataLoader workers.
+
+    anemoi-datasets opens a zip dataset once, and forked workers inherit the
+    open archive; without patches/anemoi-datasets-zipstore-fork-safe.patch
+    their concurrent reads share one file offset and fail.
+    """
+    import multiprocessing
+    import tempfile
+    import zipfile
+    from pathlib import Path
+
+    import numpy as np
+    import zarr
+    from anemoi.datasets.usage.store import open_zarr
+
+    rows, columns, workers = 256, 2048, 4
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp) / "test.zarr"
+        data = np.arange(rows * columns, dtype="float64").reshape(rows, columns)
+        zarr.open_group(str(directory), mode="w").create_dataset("data", data=data, chunks=(1, columns))
+        path = Path(tmp) / "test.zip"
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+            for file in sorted(directory.rglob("*")):
+                if file.is_file():
+                    archive.write(file, file.relative_to(directory).as_posix())
+
+        array = open_zarr(str(path))["data"]
+        array[0]  # open the archive in the parent, as the training process does
+        context = multiprocessing.get_context("fork")
+        queue = context.Queue()
+        procs = [
+            context.Process(target=_read_zip_rows, args=(array, seed, columns, queue)) for seed in range(workers)
+        ]
+        for proc in procs:
+            proc.start()
+        failures = sum(queue.get(timeout=120) for _ in procs)
+        for proc in procs:
+            proc.join()
+
+    assert failures == 0, (
+        f"{failures} of {workers * 500} reads from a zip store failed in forked processes; "
+        "the anemoi-datasets zip patch is missing or broken"
+    )
+    print(f"ok    zip store fork-safe: 0 failed reads of {workers * 500} in {workers} forked readers")
+
+
 def main() -> None:
     packages = [
         "anemoi.training",
@@ -105,6 +166,7 @@ def main() -> None:
     check_below("pandas", "3")
 
     check_seed_overflow_fix()
+    check_zip_store_fork_safe()
 
 
 if __name__ == "__main__":
