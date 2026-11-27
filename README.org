@@ -14,7 +14,7 @@ The base image is pinned to a specific LAIF build rather than tracking
 same ROCm and PyTorch stack:
 
 #+BEGIN_SRC text
-/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif
+/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20261028_090706/lumi-multitorch-full-u24r72f21m50t211-20261028_090706.sif
 #+END_SRC
 
 The pin lives in =%arguments= in =anemoi-lumi.def= and is the single line to
@@ -36,7 +36,7 @@ Container builds require significant memory. Allocate resources on a login node 
 #+BEGIN_SRC bash
 export PROJECT=<your-project>
 export CONTAINER_DIR=/scratch/$PROJECT/$USER/containers
-export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211.sif
+export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028.sif
 #+END_SRC
 
 #+BEGIN_SRC bash

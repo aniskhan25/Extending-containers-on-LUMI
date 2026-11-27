@@ -2,7 +2,7 @@ Bootstrap: localimage
 From: {{ LAIF_BASE }}
 
 %arguments
-    LAIF_BASE=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif
+    LAIF_BASE=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20261028_090706/lumi-multitorch-full-u24r72f21m50t211-20261028_090706.sif
 
 %labels
     Author Anis Rahman
