@@ -22,12 +22,13 @@ bump when moving to a newer LAIF image. To build against a different base
 without editing the file, pass =--build-arg LAIF_BASE=/path/to/base.sif= to
 =singularity build=.
 
-This base ships torch 2.11, while every Anemoi release caps =torch<2.11=
-(re-added upstream in [[https://github.com/ecmwf/anemoi-core/pull/1204][anemoi-core#1204]] over torch 2.12 changes). The
-definition file installs the Anemoi packages with =--no-deps= and then their
-remaining requirements, so the base's ROCm torch is kept. =pip check= inside
-the container therefore reports the three Anemoi packages as wanting
-=torch<2.11=; this is expected.
+This base ships torch 2.11. The pinned Anemoi releases (anemoi-training
+0.17.2, anemoi-models 0.20.0, anemoi-graphs 0.9.9) allow =torch<2.12=, so they
+install normally on top of the base's ROCm torch. anemoi-training 0.18 is not
+used yet: its new data reader crashes on the zip-stored demo dataset when
+dataloader workers are enabled. The build runs =pip check=
+and fails on any dependency conflict, apart from one inherited from the base
+image (its vllm pins an older =compressed-tensors=).
 
 * Build the container
 
@@ -36,7 +37,7 @@ Container builds require significant memory. Allocate resources on a login node 
 #+BEGIN_SRC bash
 export PROJECT=<your-project>
 export CONTAINER_DIR=/scratch/$PROJECT/$USER/containers
-export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028.sif
+export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028-anemoi0.17.sif
 #+END_SRC
 
 #+BEGIN_SRC bash

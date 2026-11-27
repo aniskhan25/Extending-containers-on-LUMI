@@ -68,7 +68,7 @@ def main() -> None:
         "anemoi.models",
         "anemoi.graphs",
         "torch_geometric",
-        # Imported by the forecaster task in anemoi-training 0.16.0.
+        # Imported by the forecaster task, but only declared in the "plotting" extra.
         "anemoi.training.tasks",
         "datashader",
         "zarr",
@@ -97,10 +97,12 @@ def main() -> None:
     if failed:
         raise SystemExit(f"{failed} import(s) failed")
 
-    # anemoi-datasets requires zarr<3 and numcodecs<0.16; both exist in the
-    # base image at newer versions, so assert the pinned ones win.
+    # anemoi-datasets requires zarr<3 and numcodecs<0.16, and anemoi-transform
+    # pandas<3; all exist in the base image at newer versions, so assert the
+    # pinned ones win.
     check_below("zarr", "3")
     check_below("numcodecs", "0.16")
+    check_below("pandas", "3")
 
     check_seed_overflow_fix()
 
