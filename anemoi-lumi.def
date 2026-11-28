@@ -11,6 +11,7 @@ From: {{ LAIF_BASE }}
 %files
     scripts/anemoi-smoke.py /opt/anemoi-smoke.py
     patches/anemoi-datasets-zipstore-fork-safe.patch /opt/patches/anemoi-datasets-zipstore-fork-safe.patch
+    patches/anemoi-training-step-loss-no-sync.patch /opt/patches/anemoi-training-step-loss-no-sync.patch
 
 %post
     set -eux
@@ -61,6 +62,15 @@ PY
     _sp=$(echo /opt/anemoi-venv/lib/python*/site-packages)
     patch -p2 -d "$_sp" < /opt/patches/anemoi-datasets-zipstore-fork-safe.patch
     python -m compileall -q "$_sp/anemoi/datasets/compat"
+
+    # anemoi-training logs the training loss with sync_dist on every step, so
+    # each step waits for a blocking all-reduce of one scalar. On LUMI such
+    # all-reduces (under 64 bytes) take about 12 ms at 64 ranks and 23 ms at
+    # 128, growing with the rank count, which cost about 0.085 s per step at
+    # 32 nodes. The patch logs the per-step loss of each rank unsynced and
+    # still averages the epoch loss over ranks.
+    patch -p2 -d "$_sp" < /opt/patches/anemoi-training-step-loss-no-sync.patch
+    python -m compileall -q "$_sp/anemoi/training/train/methods"
 
     # Fail the build on any dependency conflict, including torch. Check with
     # the runtime sys.path order (see %environment); otherwise the base's

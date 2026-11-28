@@ -40,6 +40,16 @@ every epoch, and the crash shows up regularly. The patch reopens the archive
 in each forked process. Drop it once the fix is in an anemoi-datasets release.
 The smoke test checks it by reading a zip store from 4 forked processes.
 
+anemoi-training 0.18.1 is patched with
+=patches/anemoi-training-step-loss-no-sync.patch=. anemoi logs the training loss
+with =sync_dist= on every step, so every step waits for an all-reduce of a
+single number across all ranks. On LUMI, all-reduces under 64 bytes are slow
+on multi-node runs: about 12 ms at 64 ranks and 23 ms at 128, growing with the
+number of ranks. Larger messages take about 0.1 ms. At 32 nodes this sync cost
+about 0.085 s per step. With the patch, the per-step loss is that of each rank,
+and the epoch loss is still averaged over all ranks. The metric names
+=train_<loss>_loss_step= and =train_<loss>_loss_epoch= are unchanged.
+
 * Build the container
 
 Container builds require significant memory. Allocate resources on a login node first:
@@ -47,7 +57,7 @@ Container builds require significant memory. Allocate resources on a login node 
 #+BEGIN_SRC bash
 export PROJECT=<your-project>
 export CONTAINER_DIR=/scratch/$PROJECT/$USER/containers
-export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028-anemoi0.18-zipfix.sif
+export SIF=$CONTAINER_DIR/anemoi-lumi-u24r72f21m50t211-20261028-anemoi0.18-patched.sif
 #+END_SRC
 
 #+BEGIN_SRC bash

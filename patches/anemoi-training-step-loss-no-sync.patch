@@ -1,0 +1,36 @@
+--- a/src/anemoi/training/train/methods/base.py
++++ b/src/anemoi/training/train/methods/base.py
+@@ -1411,14 +1411,30 @@
+         step_output = self._step(batch)
+         train_loss = step_output.loss
+ 
+-        self.log(
+-            "train_" + self._get_loss_name() + "_loss",
++        # Log the per-step loss of this rank only, and average over ranks once per
++        # epoch. With sync_dist on the per-step value, every training step waits for
++        # a blocking all-reduce of one scalar, and on multi-node runs that collective
++        # costs milliseconds and grows with the number of ranks. The metric names
++        # stay those Lightning gives an on_step and on_epoch metric.
++        name = "train_" + self._get_loss_name() + "_loss"
++        self.log(
++            name + "_step",
+             train_loss,
+-            on_epoch=True,
++            on_epoch=False,
+             on_step=True,
+             prog_bar=True,
+             logger=self.logger_enabled,
+             batch_size=batch.batch_size,
++            sync_dist=False,
++        )
++        self.log(
++            name + "_epoch",
++            train_loss,
++            on_epoch=True,
++            on_step=False,
++            prog_bar=True,
++            logger=self.logger_enabled,
++            batch_size=batch.batch_size,
+             sync_dist=True,
+         )
+ 

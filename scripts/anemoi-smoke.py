@@ -123,6 +123,22 @@ def check_zip_store_fork_safe() -> None:
     print(f"ok    zip store fork-safe: 0 failed reads of {workers * 500} in {workers} forked readers")
 
 
+def check_step_loss_not_synced() -> None:
+    """Guard patches/anemoi-training-step-loss-no-sync.patch.
+
+    Without it, every training step all-reduces the scalar loss across all
+    ranks, which costs tens of milliseconds per step on many nodes.
+    """
+    import importlib.util
+
+    source = open(importlib.util.find_spec("anemoi.training.train.methods.base").origin).read()
+    assert 'name + "_step"' in source and "sync_dist=False" in source, (
+        "anemoi-training still syncs the per-step training loss; "
+        "the step-loss patch is missing"
+    )
+    print("ok    per-step training loss is not synced across ranks")
+
+
 def main() -> None:
     packages = [
         "anemoi.training",
@@ -167,6 +183,7 @@ def main() -> None:
 
     check_seed_overflow_fix()
     check_zip_store_fork_safe()
+    check_step_loss_not_synced()
 
 
 if __name__ == "__main__":
