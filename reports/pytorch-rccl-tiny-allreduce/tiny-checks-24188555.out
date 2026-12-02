@@ -1,0 +1,229 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) ModuleLabel/label   2) lumi-tools/26.06   3) init-lumi/0.3
+
+The following sticky modules could not be reloaded:
+
+  1) lumi-tools
+=== rccl-tests all_reduce_perf
+# rccl-tests version 2.18.3-HEAD:485afdf08e rccl-headers=22707 rccl-library=22707
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 1 minBytes 4 maxBytes 64 step: 2(factor) warmup iters: 10 iters: 50 agg iters: 1 validation: 0 graph: 0 unalign: 0
+# Blocking Enabled: wait for completion and barrier after each collective 
+#
+# Using devices
+#  Rank  0 Group  0 Pid  39625 on  nid005133 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank  1 Group  0 Pid  39629 on  nid005133 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank  2 Group  0 Pid  39630 on  nid005133 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank  3 Group  0 Pid  39627 on  nid005133 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank  4 Group  0 Pid  39626 on  nid005133 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank  5 Group  0 Pid  39624 on  nid005133 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank  6 Group  0 Pid  39631 on  nid005133 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank  7 Group  0 Pid  39628 on  nid005133 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank  8 Group  0 Pid   6293 on  nid005151 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank  9 Group  0 Pid   6299 on  nid005151 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 10 Group  0 Pid   6296 on  nid005151 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 11 Group  0 Pid   6300 on  nid005151 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 12 Group  0 Pid   6295 on  nid005151 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 13 Group  0 Pid   6298 on  nid005151 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 14 Group  0 Pid   6297 on  nid005151 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 15 Group  0 Pid   6294 on  nid005151 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank 16 Group  0 Pid  44758 on  nid005241 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank 17 Group  0 Pid  44842 on  nid005241 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 18 Group  0 Pid  44760 on  nid005241 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 19 Group  0 Pid  44761 on  nid005241 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 20 Group  0 Pid  44763 on  nid005241 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 21 Group  0 Pid  44759 on  nid005241 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 22 Group  0 Pid  44764 on  nid005241 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 23 Group  0 Pid  44762 on  nid005241 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank 24 Group  0 Pid  49301 on  nid005328 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank 25 Group  0 Pid  49299 on  nid005328 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 26 Group  0 Pid  49300 on  nid005328 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 27 Group  0 Pid  49298 on  nid005328 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 28 Group  0 Pid  49302 on  nid005328 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 29 Group  0 Pid  49297 on  nid005328 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 30 Group  0 Pid  49303 on  nid005328 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 31 Group  0 Pid  49296 on  nid005328 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank 32 Group  0 Pid  97979 on  nid005410 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank 33 Group  0 Pid  97985 on  nid005410 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 34 Group  0 Pid  97980 on  nid005410 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 35 Group  0 Pid  97984 on  nid005410 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 36 Group  0 Pid  97978 on  nid005410 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 37 Group  0 Pid  97981 on  nid005410 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 38 Group  0 Pid  97982 on  nid005410 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 39 Group  0 Pid  97983 on  nid005410 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank 40 Group  0 Pid 116996 on  nid005447 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank 41 Group  0 Pid 116995 on  nid005447 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 42 Group  0 Pid 116992 on  nid005447 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 43 Group  0 Pid 116998 on  nid005447 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 44 Group  0 Pid 116993 on  nid005447 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 45 Group  0 Pid 116997 on  nid005447 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 46 Group  0 Pid 116999 on  nid005447 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 47 Group  0 Pid 116994 on  nid005447 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank 48 Group  0 Pid  31389 on  nid005488 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank 49 Group  0 Pid  31390 on  nid005488 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 50 Group  0 Pid  31394 on  nid005488 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 51 Group  0 Pid  31393 on  nid005488 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 52 Group  0 Pid  31482 on  nid005488 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 53 Group  0 Pid  31463 on  nid005488 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 54 Group  0 Pid  31392 on  nid005488 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 55 Group  0 Pid  31391 on  nid005488 device  7 [0000:de:00] AMD Instinct MI250X
+#  Rank 56 Group  0 Pid   6529 on  nid005489 device  0 [0000:c1:00] AMD Instinct MI250X
+#  Rank 57 Group  0 Pid   6530 on  nid005489 device  1 [0000:c6:00] AMD Instinct MI250X
+#  Rank 58 Group  0 Pid   6534 on  nid005489 device  2 [0000:c9:00] AMD Instinct MI250X
+#  Rank 59 Group  0 Pid   6535 on  nid005489 device  3 [0000:ce:00] AMD Instinct MI250X
+#  Rank 60 Group  0 Pid   6532 on  nid005489 device  4 [0000:d1:00] AMD Instinct MI250X
+#  Rank 61 Group  0 Pid   6531 on  nid005489 device  5 [0000:d6:00] AMD Instinct MI250X
+#  Rank 62 Group  0 Pid   6528 on  nid005489 device  6 [0000:d9:00] AMD Instinct MI250X
+#  Rank 63 Group  0 Pid   6533 on  nid005489 device  7 [0000:de:00] AMD Instinct MI250X
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong  
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)          
+           4             1     float     sum      -1   248.67    0.00    0.00    N/A   233.89    0.00    0.00    N/A
+           8             2     float     sum      -1   231.00    0.00    0.00    N/A   230.70    0.00    0.00    N/A
+          16             4     float     sum      -1   240.65    0.00    0.00    N/A   229.97    0.00    0.00    N/A
+          32             8     float     sum      -1   242.45    0.00    0.00    N/A   231.76    0.00    0.00    N/A
+          64            16     float     sum      -1   112.26    0.00    0.00    N/A   111.13    0.00    0.00    N/A
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 0.000325757 
+#
+# Collective test concluded: all_reduce_perf
+#
+
+=== laif-eager: 
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):188 NCCL WARN NET/OFI Initializing aws-ofi-nccl 1.21.1
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):194 NCCL WARN NET/OFI Using Libfabric version 2.1
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):232 NCCL WARN NET/OFI Plugin selected platform: Default
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):339 NCCL WARN NET/OFI Using transport protocol SENDRECV
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):375 NCCL WARN NET/OFI Support for global registrations: false
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):377 NCCL WARN NET/OFI Support for DMA-BUF registrations: true
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_gpu_init():43 NCCL WARN NET/OFI Using HIP driver version 70253211 with runtime 70253211
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] int nccl_net_ofi_query_provider_capabilities(const fi_info*, unsigned int):644 NCCL WARN NET/OFI Selected provider is cxi, fabric is cxi (found 4 nics)
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 0 misses
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 0 device #0 0000:d5:00.0
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 1 device #0 0000:cd:00.0
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 2 device #0 0000:dd:00.0
+[2026-12-01 16:28:48] nid005133:40341:40516 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 3 device #0 0000:c5:00.0
+[2026-12-01 16:28:52] nid005133:40341:40557 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 48 misses
+CHECK cfg=laif-eager lib=/opt/rocm-7.2.4/lib/librccl.so.1.0.70204,/usr/lib/x86_64-linux-gnu/librccl-net.so
+CHECK cfg=laif-eager n1=11406us n8=11435us n16=125us slice1=244us offset1=249us
+nid005133:40341:40341 [0] NCCL INFO post-adjustment based on threadThreshold:512 nByteCHECK cfg=laif-eager ranks=64 torch=2.11.0+rocm7.2_lumi_aif_20261028104748 rccl=(2, 27, 7)
+nid005133:40341:40341 [0] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+nid005133:40341:40516 [0] NCCL INFO Channel 00/0 : 0[0] -> 32[0] [send] via NET/Libfabric/0 comm 0xce2ffe0 nRanks 64
+nid005133:40341:40516 [0] NCCL INFO Channel 00/0 : 32[0] -> 0[0] [receive] via NET/Libfabric/0 comm 0xce2ffe0 nRanks 64
+=== laif-lazy: LAZY=1
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):188 NCCL WARN NET/OFI Initializing aws-ofi-nccl 1.21.1
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):194 NCCL WARN NET/OFI Using Libfabric version 2.1
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):232 NCCL WARN NET/OFI Plugin selected platform: Default
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):339 NCCL WARN NET/OFI Using transport protocol SENDRECV
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):375 NCCL WARN NET/OFI Support for global registrations: false
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):377 NCCL WARN NET/OFI Support for DMA-BUF registrations: true
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_gpu_init():43 NCCL WARN NET/OFI Using HIP driver version 70253211 with runtime 70253211
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] int nccl_net_ofi_query_provider_capabilities(const fi_info*, unsigned int):644 NCCL WARN NET/OFI Selected provider is cxi, fabric is cxi (found 4 nics)
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 0 misses
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 0 device #0 0000:d5:00.0
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 1 device #0 0000:cd:00.0
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 2 device #0 0000:dd:00.0
+[2026-12-01 16:29:11] nid005133:40902:41080 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 3 device #0 0000:c5:00.0
+[2026-12-01 16:29:15] nid005133:40902:41119 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 48 misses
+CHECK cfg=laif-lazy lib=/opt/rocm-7.2.4/lib/librccl.so.1.0.70204,/usr/lib/x86_64-linux-gnu/librccl-net.so
+CHECK cfg=laif-lazy n1=11798us n8=11634us n16=122us slice1=243us offset1=254us
+nid005133:40902:40902 [0] NCCL INFO post-adjustment based on threadThreshold:512 nByteCHECK cfg=laif-lazy ranks=64 torch=2.11.0+rocm7.2_lumi_aif_20261028104748 rccl=(2, 27, 7)
+nid005133:40902:40902 [0] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+nid005133:40902:41080 [0] NCCL INFO Channel 00/0 : 0[0] -> 32[0] [send] via NET/Libfabric/0 comm 0xd17d9d0 nRanks 64
+nid005133:40902:41080 [0] NCCL INFO Channel 00/0 : 32[0] -> 0[0] [receive] via NET/Libfabric/0 comm 0xd17d9d0 nRanks 64
+=== laif-nonblocking: TORCH_NCCL_USE_COMM_NONBLOCKING=1
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):188 NCCL WARN NET/OFI Initializing aws-ofi-nccl 1.21.1
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):194 NCCL WARN NET/OFI Using Libfabric version 2.1
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):232 NCCL WARN NET/OFI Plugin selected platform: Default
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):339 NCCL WARN NET/OFI Using transport protocol SENDRECV
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):375 NCCL WARN NET/OFI Support for global registrations: false
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):377 NCCL WARN NET/OFI Support for DMA-BUF registrations: true
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_gpu_init():43 NCCL WARN NET/OFI Using HIP driver version 70253211 with runtime 70253211
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] int nccl_net_ofi_query_provider_capabilities(const fi_info*, unsigned int):644 NCCL WARN NET/OFI Selected provider is cxi, fabric is cxi (found 4 nics)
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 0 misses
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 0 device #0 0000:d5:00.0
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 1 device #0 0000:cd:00.0
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 2 device #0 0000:dd:00.0
+[2026-12-01 16:29:34] nid005133:41473:41639 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 3 device #0 0000:c5:00.0
+[2026-12-01 16:29:38] nid005133:41473:41676 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 48 misses
+CHECK cfg=laif-nonblocking lib=/opt/rocm-7.2.4/lib/librccl.so.1.0.70204,/usr/lib/x86_64-linux-gnu/librccl-net.so
+CHECK cfg=laif-nonblocking n1=11383us n8=11261us n16=127us slice1=246us offset1=255us
+nid005133:41473:41473 [0] NCCL INFO post-adjustment based on threadThreshold:512 nBytes:CHECK cfg=laif-nonblocking ranks=64 torch=2.11.0+rocm7.2_lumi_aif_20261028104748 rccl=(2, 27, 7)
+nid005133:41473:41473 [0] NCCL INFO RCCL version : 2.27.7-HEAD:96a25b5
+nid005133:41473:41639 [0] NCCL INFO Channel 00/0 : 0[0] -> 32[0] [send] via NET/Libfabric/0 comm 0xce10050 nRanks 64
+nid005133:41473:41639 [0] NCCL INFO Channel 00/0 : 32[0] -> 0[0] [receive] via NET/Libfabric/0 comm 0xce10050 nRanks 64
+=== upstream-own-rccl: PYTHONPATH= VIRTUAL_ENV=<workdir>/venv-upstream
+[2026-12-01 16:37:41] nid005133:42035:42177 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):188 NCCL WARN NET/OFI Initializing aws-ofi-nccl 1.21.1
+[2026-12-01 16:37:41] nid005133:42035:42177 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):194 NCCL WARN NET/OFI Using Libfabric version 2.1
+[2026-12-01 16:37:41] nid005133:42035:42177 [0] int nccl_net_ofi_gpu_init():43 NCCL WARN NET/OFI Using HIP driver version 70226015 with runtime 70226015
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):232 NCCL WARN NET/OFI Plugin selected platform: Default
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):339 NCCL WARN NET/OFI Using transport protocol SENDRECV
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):375 NCCL WARN NET/OFI Support for global registrations: false
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):377 NCCL WARN NET/OFI Support for DMA-BUF registrations: true
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] int nccl_net_ofi_query_provider_capabilities(const fi_info*, unsigned int):644 NCCL WARN NET/OFI Selected provider is cxi, fabric is cxi (found 4 nics)
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 0 misses
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 0 device #0 0000:d5:00.0
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 1 device #0 0000:cd:00.0
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 2 device #0 0000:dd:00.0
+[2026-12-01 16:37:42] nid005133:42035:42177 [0] void print_nic_groups(nccl_ofi_topo_t*):1243 NCCL WARN NET/OFI NIC group 3 device #0 0000:c5:00.0
+[2026-12-01 16:38:46] nid005133:42035:42318 [0] nccl_ofi_mr_cache::~nccl_ofi_mr_cache():36 NCCL WARN NET/OFI MR cache 0 hits 48 misses
+CHECK cfg=upstream-own-rccl lib=<workdir>/venv-upstream/lib/python3.12/site-packages/torch/lib/librccl.so,/usr/lib/x86_64-linux-gnu/librccl-net.so
+CHECK cfg=upstream-own-rccl n1=11451us n8=11369us n16=124us slice1=11789us offset1=11775us
+nid005133:42035:42035 [0] NCCL INFO pCHECK cfg=upstream-own-rccl ranks=64 torch=2.11.0+rocm7.2 rccl=(2, 27, 7)
+nid005133:42035:42035 [0] NCCL INFO RCCL version : 2.27.7-HEAD:0d2c4fd
+nid005133:42035:42177 [0] NCCL INFO Channel 00/0 : 0[0] -> 32[0] [send] via NET/Libfabric/0 comm 0xcbf6c10 nRanks 64
+nid005133:42035:42177 [0] NCCL INFO Channel 00/0 : 32[0] -> 0[0] [receive] via NET/Libfabric/0 comm 0xcbf6c10 nRanks 64
+=== upstream-laif-rccl: PYTHONPATH= VIRTUAL_ENV=<workdir>/venv-upstream LD_PRELOAD=/opt/rocm-7.2.4/lib/librccl.so.1
+/usr/bin/bash: line 8: 52344 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 120342 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8:  9662 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 101035 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 52363 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 48265 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 48282 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 42820 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8:  9451 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 48305 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 52309 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 101001 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 48290 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 101036 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 34533 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8:  9445 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8:  9679 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 42836 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 120369 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 42809 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8:  9437 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8:  9486 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 52348 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 52365 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 48279 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 101009 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 48304 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 52318 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+/usr/bin/bash: line 8: 42812 Aborted                 <workdir>/venv-upstream/bin/python <workdir>/tiny_checks.py > /dev/null 2>&1
+srun: error: nid005328: tasks 24,26,31: Exited with exit code 134
+srun: Terminating StepId=24188555.5
+srun: error: nid005447: task 43: Exited with exit code 134
+[2026-12-01T16:39:09.657] error: *** STEP 24188555.5 ON nid005133 CANCELLED AT 2026-12-01T16:39:09 DUE TO TASK FAILURE ***
+srun: error: nid005489: tasks 56,58-61,63: Terminated
+srun: error: nid005489: tasks 57,62: Exited with exit code 134
+srun: error: nid005410: tasks 32-33,38-39: Exited with exit code 134
+srun: error: nid005410: tasks 34-37: Terminated
+srun: error: nid005241: tasks 16-21: Exited with exit code 134
+srun: error: nid005241: tasks 22-23: Terminated
+srun: error: nid005133: tasks 0-1,3,6: Terminated
+srun: error: nid005133: tasks 2,4-5,7: Exited with exit code 134
+srun: error: nid005151: tasks 8-9,11,14: Terminated
+srun: error: nid005151: tasks 10,12-13,15: Exited with exit code 134
+srun: error: nid005488: tasks 48-50,52-55: Terminated
+srun: error: nid005488: task 51: Exited with exit code 134
+srun: error: nid005447: tasks 40-41,44-47: Terminated
+srun: error: nid005447: task 42: Exited with exit code 134
+srun: error: nid005328: tasks 25,29: Terminated
+srun: error: nid005328: tasks 27-28,30: Exited with exit code 134
+srun: Force Terminated StepId=24188555.5

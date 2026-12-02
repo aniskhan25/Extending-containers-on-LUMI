@@ -1,0 +1,63 @@
+=== base: 
+GAP cfg=base ranks=64 n=1 gap=idle:0ms min_rank=218us max_rank=298us
+GAP cfg=base ranks=64 n=1 gap=idle:50ms min_rank=3513us max_rank=3881us
+GAP cfg=base ranks=64 n=1 gap=busy:0ms min_rank=211us max_rank=297us
+GAP cfg=base ranks=64 n=1 gap=busy:50ms min_rank=3412us max_rank=4738us
+srun: error: nid006076: tasks 8-15: Exited with exit code 2
+srun: Terminating StepId=24211297.0
+srun: error: nid006077: tasks 16-23: Exited with exit code 2
+[2026-12-02T12:50:28.356] error: *** STEP 24211297.0 ON nid006075 CANCELLED AT 2026-12-02T12:50:28 DUE TO TASK FAILURE ***
+srun: error: nid006078: tasks 24-31: Exited with exit code 2
+srun: error: nid006082: tasks 56-63: Exited with exit code 2
+srun: error: nid006075: tasks 0-7: Exited with exit code 2
+srun: error: nid006079: tasks 32-39: Exited with exit code 2
+srun: error: nid006081: tasks 48-55: Exited with exit code 2
+srun: error: nid006080: tasks 40-47: Exited with exit code 2
+=== n16: TINY_N=16
+GAP cfg=n16 ranks=64 n=16 gap=idle:0ms min_rank=111us max_rank=155us
+GAP cfg=n16 ranks=64 n=16 gap=idle:50ms min_rank=1869us max_rank=2859us
+GAP cfg=n16 ranks=64 n=16 gap=busy:0ms min_rank=105us max_rank=157us
+GAP cfg=n16 ranks=64 n=16 gap=busy:50ms min_rank=1645us max_rank=3527us
+srun: error: nid006082: tasks 56-63: Exited with exit code 2
+srun: Terminating StepId=24211297.1
+srun: error: nid006081: tasks 48-55: Exited with exit code 2
+srun: error: nid006080: tasks 40-47: Exited with exit code 2
+srun: error: nid006078: tasks 24-31: Exited with exit code 2
+srun: error: nid006076: tasks 8-15: Exited with exit code 2
+srun: error: nid006075: tasks 0-7: Exited with exit code 2
+srun: error: nid006077: tasks 16-23: Exited with exit code 2
+srun: error: nid006079: tasks 32-39: Exited with exit code 2
+=== algo-tree: NCCL_ALGO=Tree
+GAP cfg=algo-tree ranks=64 n=1 gap=idle:0ms min_rank=896us max_rank=1116us
+GAP cfg=algo-tree ranks=64 n=1 gap=idle:50ms min_rank=6050us max_rank=6381us
+GAP cfg=algo-tree ranks=64 n=1 gap=busy:0ms min_rank=718us max_rank=846us
+GAP cfg=algo-tree ranks=64 n=1 gap=busy:50ms min_rank=6016us max_rank=7419us
+srun: error: nid006078: tasks 24-31: Exited with exit code 2
+srun: Terminating StepId=24211297.2
+srun: error: nid006082: tasks 56-63: Exited with exit code 2
+[2026-12-02T12:51:18.140] error: *** STEP 24211297.2 ON nid006075 CANCELLED AT 2026-12-02T12:51:18 DUE TO TASK FAILURE ***
+srun: error: nid006075: tasks 0-7: Exited with exit code 2
+srun: error: nid006080: tasks 40-47: Exited with exit code 2
+srun: error: nid006077: tasks 16-23: Exited with exit code 2
+srun: error: nid006079: tasks 32-39: Exited with exit code 2
+srun: error: nid006081: tasks 48-55: Exited with exit code 2
+srun: error: nid006076: tasks 8-15: Exited with exit code 2
+=== proto-simple: NCCL_PROTO=Simple
+GAP cfg=proto-simple ranks=64 n=1 gap=idle:0ms min_rank=900us max_rank=1127us
+GAP cfg=proto-simple ranks=64 n=1 gap=idle:50ms min_rank=7445us max_rank=26430us
+GAP cfg=proto-simple ranks=64 n=1 gap=busy:0ms min_rank=714us max_rank=814us
+GAP cfg=proto-simple ranks=64 n=1 gap=busy:50ms min_rank=7244us max_rank=27405us
+srun: error: nid006079: tasks 32-39: Exited with exit code 2
+srun: Terminating StepId=24211297.3
+srun: error: nid006075: tasks 0-7: Exited with exit code 2
+srun: error: nid006076: tasks 8-15: Exited with exit code 2
+srun: error: nid006077: tasks 16-23: Exited with exit code 2
+srun: error: nid006081: tasks 48-55: Exited with exit code 2
+srun: error: nid006082: tasks 56-63: Exited with exit code 2
+srun: error: nid006078: tasks 24-31: Exited with exit code 2
+srun: error: nid006080: tasks 40-47: Exited with exit code 2
+=== spin4: SPIN=4
+GAP cfg=spin4 ranks=64 n=1 gap=idle:0ms min_rank=222us max_rank=383us
+GAP cfg=spin4 ranks=64 n=1 gap=idle:50ms min_rank=3706us max_rank=3907us
+GAP cfg=spin4 ranks=64 n=1 gap=busy:0ms min_rank=211us max_rank=393us
+GAP cfg=spin4 ranks=64 n=1 gap=busy:50ms min_rank=3196us max_rank=4554us

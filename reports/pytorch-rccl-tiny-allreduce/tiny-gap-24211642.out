@@ -1,0 +1,9 @@
+=== nodes1: 1 nodes 
+GAP cfg=nodes1 ranks=8 n=1 gap=idle:0ms min_rank=85us max_rank=94us
+GAP cfg=nodes1 ranks=8 n=1 gap=idle:50ms min_rank=740us max_rank=932us
+GAP cfg=nodes1 ranks=8 n=1 gap=busy:0ms min_rank=80us max_rank=88us
+GAP cfg=nodes1 ranks=8 n=1 gap=busy:50ms min_rank=554us max_rank=1731us
+=== nodes2: 2 nodes 
+[2026-12-02T13:09:25.053] error: *** JOB 24211642 ON nid005182 CANCELLED AT 2026-12-02T13:09:25 DUE TO TIME LIMIT ***
+[2026-12-02T13:09:25.054] error: *** STEP 24211642.1 ON nid005183 CANCELLED AT 2026-12-02T13:09:25 DUE TO TIME LIMIT ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.

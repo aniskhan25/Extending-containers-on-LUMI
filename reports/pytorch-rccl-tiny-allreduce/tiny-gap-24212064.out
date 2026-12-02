@@ -1,0 +1,13 @@
+=== threshold: 1 nodes GAPS_MS=0,1,2,5,10,20
+GAP cfg=threshold ranks=8 n=1 gap=idle:0ms min_rank=86us max_rank=93us
+GAP cfg=threshold ranks=8 n=1 gap=idle:1ms min_rank=89us max_rank=104us
+GAP cfg=threshold ranks=8 n=1 gap=idle:2ms min_rank=113us max_rank=124us
+GAP cfg=threshold ranks=8 n=1 gap=idle:5ms min_rank=139us max_rank=157us
+GAP cfg=threshold ranks=8 n=1 gap=idle:10ms min_rank=616us max_rank=655us
+GAP cfg=threshold ranks=8 n=1 gap=idle:20ms min_rank=660us max_rank=731us
+GAP cfg=threshold ranks=8 n=1 gap=busy:0ms min_rank=79us max_rank=86us
+GAP cfg=threshold ranks=8 n=1 gap=busy:1ms min_rank=99us max_rank=141us
+GAP cfg=threshold ranks=8 n=1 gap=busy:2ms min_rank=103us max_rank=215us
+GAP cfg=threshold ranks=8 n=1 gap=busy:5ms min_rank=630us max_rank=776us
+GAP cfg=threshold ranks=8 n=1 gap=busy:10ms min_rank=617us max_rank=894us
+GAP cfg=threshold ranks=8 n=1 gap=busy:20ms min_rank=289us max_rank=1592us

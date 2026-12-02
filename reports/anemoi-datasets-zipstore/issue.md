@@ -1,39 +1,30 @@
 Title: Zip datasets fail with BadZipFile in forked DataLoader workers
 
-## What happens
+**Describe the bug**
 
-Training on a zip-packed dataset (`*.zip`) with `dataloader.num_workers > 0` crashes at random in a worker with one of:
+Training on a `.zip` dataset with `num_workers > 0` crashes at random in a worker:
 
 ```
 zipfile.BadZipFile: Overlapped entries: 'data/1381.0.0.0' (possible zip bomb)
 zipfile.BadZipFile: Bad magic number for file header
-zipfile.BadZipFile: File name in directory 'data/1383.0.0.0' and header b'data/2372.0.0.0' differ.
 ```
 
-The traceback ends in `anemoi.datasets.usage.gridded.store` -> zarr `ZipStore.__getitem__` -> `zipfile.ZipFile.open`.
+The compat `ZipStore` (zarr 2 and 3) holds one `zipfile.ZipFile`, which seeks and reads on one file descriptor. Workers forked after the dataset was opened share that descriptor's offset, so their reads interleave. `spawn` and `forkserver` are not affected.
 
-## Cause
+It shows up more since anemoi-training 0.17.2, where `persistent_workers` defaults to false (ecmwf/anemoi-core#1433), so workers are forked every epoch.
 
-`name_to_zarr_store()` opens a `ZipStore` once, in the process that calls `open_dataset()`. Both zarr 2 and zarr 3 `ZipStore` hold one `zipfile.ZipFile`, which reads by seeking and then reading on one file descriptor. DataLoader workers started with `fork` (the default on Linux) inherit the open store. Parent and workers then share the descriptor's file offset, so their reads interleave and return bytes from the wrong place. The `threading` lock in `ZipStore` does not help across processes. With `spawn`/`forkserver`, the store is pickled and reopened, so it works.
+**Version number**
 
-## Reproduction
+anemoi-datasets 0.5.51, zarr 2.18.7, Python 3.12. Also fails on main (8bc6d194) with zarr 2.18.7 and 3.4.2.
 
-The script below, with no anemoi-training needed, opens a dataset, reads once, and forks 4 readers doing 200 random reads each. Real ERA5 o48 zip (2.5 GB), Python 3.12.3:
+**To Reproduce**
 
-| | failed reads |
-|---|---|
-| zarr 2.18.7, store inherited across fork | 550 / 800 |
-| zarr 3.4.2, store inherited across fork | 555 / 800 |
-| each child calls `open_dataset()` itself | 0 / 800 |
-
-<details><summary>script</summary>
+Open a zip dataset, read once, then fork 4 processes doing 200 random reads each. 550 of 800 reads fail. If each child opens the dataset itself, none fail.
 
 ```python
 import multiprocessing as mp
 import numpy as np
 from anemoi.datasets import open_dataset
-
-PATH = "era5-o48-2020-2021-6h-v1.zip"
 
 def reader(ds, seed, q):
     rng, errors = np.random.default_rng(seed), 0
@@ -45,30 +36,19 @@ def reader(ds, seed, q):
     q.put(errors)
 
 if __name__ == "__main__":
-    ds = open_dataset(PATH)
+    ds = open_dataset("era5-o48-2020-2021-6h-v1.zip")
     ds[0]
     ctx = mp.get_context("fork")
     q = ctx.Queue()
     procs = [ctx.Process(target=reader, args=(ds, s, q)) for s in range(4)]
     for p in procs: p.start()
     print(sum(q.get() for _ in procs), "failed reads of 800")
-    for p in procs: p.join()
 ```
-</details>
 
-In anemoi-training, on 1 GPU (AMD MI250X, LUMI) with `num_workers: 4` for training and validation:
+**Expected behavior**
 
-| | result |
-|---|---|
-| anemoi-training 0.16.0 | `Overlapped entries` before the first epoch |
-| anemoi-training 0.17.2 | `Bad magic number for file header` in the sanity check |
-| anemoi-training 0.17.2 + the fix below | 15 epochs completed |
+Reads in forked workers return the right data.
 
-## Why it shows up now
+**Workaround**
 
-The bug is old. With anemoi-training's defaults up to 0.17.1 (persistent workers, often `num_workers: 1`), workers rarely read at the same time, so it stayed hidden. anemoi-training 0.17.2 (ecmwf/anemoi-core#1433) made `persistent_workers` default to false, so workers are forked again every epoch. Since then we see the crash at epoch boundaries in multi-node runs with 1 worker per GPU (1 failing rank out of 64 at 8 nodes).
-
-## Workarounds
-
-- Unzip the dataset into a `.zarr` directory.
-- `dataloader.multiprocessing_context: forkserver` (or `spawn`) should also avoid it, because the store is then pickled and reopened in each worker. I checked that a zip store reads correctly under `spawn`, but did not try this setting in a full training run.
+Unzip the dataset to `.zarr`, or set `dataloader.multiprocessing_context: forkserver`.

@@ -1,0 +1,8 @@
+GAP cfg=laif ranks=64 gap=idle:0ms min_rank=215us max_rank=300us
+GAP cfg=laif ranks=64 gap=idle:10ms min_rank=3550us max_rank=3824us
+GAP cfg=laif ranks=64 gap=idle:50ms min_rank=3590us max_rank=3880us
+GAP cfg=laif ranks=64 gap=idle:200ms min_rank=3686us max_rank=4086us
+GAP cfg=laif ranks=64 gap=busy:0ms min_rank=218us max_rank=302us
+GAP cfg=laif ranks=64 gap=busy:10ms min_rank=3634us max_rank=4302us
+GAP cfg=laif ranks=64 gap=busy:50ms min_rank=3346us max_rank=4733us
+GAP cfg=laif ranks=64 gap=busy:200ms min_rank=3563us max_rank=4899us

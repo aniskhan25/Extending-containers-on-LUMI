@@ -8,10 +8,10 @@ reproducers for upstream.
 |---|---|---|---|
 | `anemoi-datasets-zipstore/` | Training on a zip dataset crashes at random with `zipfile.BadZipFile`. Forked dataloader workers share the zip file's offset. | `patches/anemoi-datasets-zipstore-fork-safe.patch` | Issue and PR drafts for ecmwf/anemoi-datasets, with the commit as `0001-*.patch` (against main, with a regression test) |
 | `anemoi-core-step-loss-sync/` | anemoi-training all-reduces the training loss on every step | `patches/anemoi-training-step-loss-no-sync.patch` | Issue/PR draft for ecmwf/anemoi-core |
-| `pytorch-rccl-tiny-allreduce/` | All-reduces of fewer than 16 float32 values take ~12 ms at 64 ranks through PyTorch, but 0.19 ms with rccl-tests and the same RCCL | Worked around by the anemoi-training patch | Issue draft for pytorch/pytorch (ROCm) and LUMI/LAIF support |
+| `pytorch-rccl-tiny-allreduce/` | The first small all-reduce after a pause of 5-10 ms is 8-15x slower, on one node too (MI250X). Also about 12 ms at 64 ranks before the first all-reduce of 16 or more elements | Avoid per-step blocking syncs (the anemoi-training patch) | Not reported: most likely intentional power management. Draft, reproducers and job outputs kept for reference |
 | `scaling/` | Tools used for the scaling measurements | - | - |
 
-The drafts have not been filed yet.
+anemoi-datasets filed as issue ecmwf/anemoi-datasets#860 and PR #861, anemoi-core as issue ecmwf/anemoi-core#1635; the tiny all-reduce slowdown is documented here but not reported.
 
 Scaling result (per-GPU batch 1, 64 nodes / 512 GPUs, efficiency against 1 node):
 

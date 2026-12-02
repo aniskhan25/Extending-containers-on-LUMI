@@ -1,0 +1,28 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) ModuleLabel/label   2) lumi-tools/26.06   3) init-lumi/0.3
+
+The following sticky modules could not be reloaded:
+
+  1) lumi-tools
+=== rccl-tests 4 bytes, warm-up iterations 0
+           4             1     float     sum      -1   601.33    0.00    0.00    N/A   248.70    0.00    0.00    N/A
+=== rccl-tests 4 bytes, warm-up iterations 10
+           4             1     float     sum      -1   247.71    0.00    0.00    N/A   245.48    0.00    0.00    N/A
+=== laif
+FIX cfg=laif ranks=64 first=12023us after_16=258us after_large=251us interleaved=293us
+=== laif-runtime-connect-0
+FIX cfg=laif-runtime-connect-0 ranks=64 first=12109us after_16=261us after_large=246us interleaved=298us
+=== upstream
+FIX cfg=upstream ranks=64 first=11898us after_16=260us after_large=245us interleaved=292us
+=== upstream-runtime-connect-0
+FIX cfg=upstream-runtime-connect-0 ranks=64 first=11924us after_16=260us after_large=246us interleaved=295us
+=== laif tuning log (rank 0, count of each choice)
+    204 AllReduce: 4 Bytes -> Algo RING proto LL channel{Lo..Hi}={0..0}
+     60 AllReduce: 16777216 Bytes -> Algo TREE proto SIMPLE channel{Lo..Hi}={0..15}
+     10 AllReduce: 64 Bytes -> Algo TREE proto LL channel{Lo..Hi}={0..0}
+      1 nid005314:69276:69276 [0] NCCL INFO nBytes:4 bytesPerRank:1 minByteThreshold:0 maxByteThreshold:0  NCCL_MIN_NCHANNELS:-2 or NCCL_MFIX cfg=laif-tuning ranks=64 first= after_16= after_large= interleaved=
+      1 AllReduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |    21.5/  50.4 |    12.0/   0.0 |    36.8/ 252.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+      1 AllReduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |
+      1 AllReduce |     0.0/   0.0 |     0.0/   0.0 |     0.0/   0.0 |

@@ -1,0 +1,24 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) ModuleLabel/label   2) lumi-tools/26.06   3) init-lumi/0.3
+
+The following sticky modules could not be reloaded:
+
+  1) lumi-tools
+=== laif
+FOLLOW cfg=laif fresh_first    ptr=0x147f72e00000 us=11353
+FOLLOW cfg=laif slice_of_4KB   ptr=0x147f72e00400 us=11379
+FOLLOW cfg=laif fresh_again    ptr=0x147f72e00000 us=11323
+FOLLOW cfg=laif fresh_new      ptr=0x147f72e01400 us=11362
+FOLLOW cfg=laif slice_of_64B   ptr=0x147f72e00200 us=11356
+FOLLOW cfg=laif slice_of_4MB   ptr=0x147f60200000 us=11339
+FOLLOW cfg=laif fresh_last     ptr=0x147f72e00000 us=11366
+=== upstream
+FOLLOW cfg=upstream fresh_first    ptr=0x154879400000 us=11629
+FOLLOW cfg=upstream slice_of_4KB   ptr=0x154879400400 us=4323
+FOLLOW cfg=upstream fresh_again    ptr=0x154879400000 us=4312
+FOLLOW cfg=upstream fresh_new      ptr=0x154879401400 us=4318
+FOLLOW cfg=upstream slice_of_64B   ptr=0x154879400200 us=4307
+FOLLOW cfg=upstream slice_of_4MB   ptr=0x154867200000 us=4308
+FOLLOW cfg=upstream fresh_last     ptr=0x154879400000 us=4314
